@@ -24,13 +24,9 @@ jobs:
           password: ${{ secrets.DOCKER_TOKEN }}
 
       - name: Build backend image
-        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/backend:latest ./backend
-
-      - name: Build frontend image
-        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/frontend:latest ./frontend
+        run: docker  compose build 
 
       - name: push backend image
-        run: docker push ${{ secrets.DOCKER_USERNAME }}/backend:latest
-        
-      - name: push frontend image
-        run: docker push ${{ secrets.DOCKER_USERNAME }}/frontend:latest
+        run: docker  compose push
+
+      
